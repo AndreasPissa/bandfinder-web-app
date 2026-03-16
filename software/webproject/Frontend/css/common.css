@@ -1,0 +1,242 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #F7F7FA;
+    color: #2B2B2B;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    padding: 20px;
+}
+/*Headers*/
+h2 {
+    text-align: center;
+    color: #2B2B2B;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #6A1FB0;
+    font-weight: 600;
+}
+
+/*Buttons*/
+.button {
+    background-color: #E843C4;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 15px;
+    margin: 4px 2px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.button:hover {
+    background-color: #D535B3;
+}
+
+.button:disabled {
+    background-color: #B8B8C5;
+    cursor: not-allowed;
+}
+
+.button.secondary {
+    background-color: transparent;
+    color: #6A1FB0;
+    border: 2px solid #6A1FB0;
+}
+
+.button.secondary:hover {
+    background-color: #6A1FB0;
+    color: white;
+}
+
+.button.reject {
+    background-color: #d32f2f;
+}
+
+.button.reject:hover {
+    background-color: #b71c1c;
+}
+
+/*Forms*/
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #B8B8C5;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #E843C4;
+}
+
+label {
+    font-weight: 600;
+    color: #2B2B2B;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+/*Tables*/
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border: 1px solid #B8B8C5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th {
+    background: #6A1FB0;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+table td {
+    padding: 10px;
+    border-top: 1px solid #B8B8C5;
+    background-color: #ffffff;
+}
+
+table tr:hover td {
+    background-color: rgba(232, 67, 196, 0.05);
+}
+.column {
+    display: inline-block;
+    padding: 20px;
+    border: 1px solid #B8B8C5;
+    border-radius: 8px;
+    margin: 10px;
+    min-height: 400px;
+    background-color: #ffffff;
+}
+
+.column1Width {
+    width: 30%;
+}
+
+.column2Width {
+    width: 60%;
+}
+
+.column3Width {
+    width: 99%;
+}
+
+.row {
+    width: 100%;
+}
+
+.row:after {
+    content: "";
+    clear: both;
+    display: table;
+}
+/*Messages boxes*/
+.message-box {
+    margin-top: 20px;
+}
+
+.message-box p {
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.message-box .error-message {
+    color: #d32f2f;
+    background: #ffe6e6;
+    border: 1px solid #d32f2f;
+}
+
+.message-box .success-message {
+    color: #2e7d32;
+    background: #e6ffe6;
+    border: 1px solid #2e7d32;
+}
+
+.error-text {
+    color: #d32f2f;
+}
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+/*Responsive*/
+@media (max-width: 1024px) {
+    body {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 5px;
+    }
+    
+    .column1Width,
+    .column2Width {
+        width: 100%;
+        margin: 10px 0;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    table th,
+    table td {
+        padding: 8px;
+    }
+    
+    .button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.5em;
+    }
+    
+    h3 {
+        font-size: 1.2em;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    table th,
+    table td {
+        padding: 6px 4px;
+    }
+}

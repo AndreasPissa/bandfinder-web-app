@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Dashboard</title>
+
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+    <script>checkSession('band');</script>
+</head>
+<body>
+    <h2>Band Dashboard</h2>
+    
+    <div class="row">
+        <div class="column column3Width">
+            <div class="admin-header">
+                <span class="admin-username" id="bandInfo"></span>
+                <button class="button" onclick="window.location.href='band-edit.html'">Edit Profile</button>
+                <button class="button reject" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="admin-nav">
+                <button class="button" onclick="showSection('requests')">Event Requests</button>
+                <button class="button" onclick="showSection('events')">My Events</button>
+                <button class="button" onclick="showSection('availability')">Set Availability</button>
+                <button class="button" onclick="showSection('messages')">Messages</button>
+                <button class="button" onclick="showSection('reviews')">Reviews</button>
+                <button class="button" onclick="showSection('analytics')">Analytics</button>
+            </div>
+
+            <div id="requests-section" class="admin-section active">
+                <h3>Private Event Requests</h3>
+                <div id="requestsTable"></div>
+            </div>
+
+            <div id="events-section" class="admin-section">
+                <h3>My Confirmed Events</h3>
+                <div class="filter-group">
+                    <label><input type="radio" name="eventFilter" value="all" checked onchange="filterEvents()"> All</label>
+                    <label><input type="radio" name="eventFilter" value="public" onchange="filterEvents()"> Public</label>
+                    <label><input type="radio" name="eventFilter" value="private" onchange="filterEvents()"> Private</label>
+                </div>
+                <div id="eventsTable"></div>
+            </div>
+
+            <div id="availability-section" class="admin-section">
+                <h3>Set Your Availability</h3>
+                <p>Click on dates in the calendar to manage your availability.</p>
+                
+                <div id="availabilityTable"></div>
+                
+                <hr>
+                <h4>Create New Public Event</h4>
+                <form id="createEventForm" onsubmit="submitCreateEvent(); return false;" style="display: none;">
+                    <div class="form-group">
+                        <label>Event Type:</label>
+                        <input type="text" id="eventTypeInput" placeholder="Wedding, Birthday, Party...">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City:</label>
+                            <input type="text" id="eventCityInput" placeholder="e.g. Heraklion">
+                        </div>
+                        <div class="form-group">
+                            <label>Date:</label>
+                            <input type="date" id="eventDateInput">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Time:</label>
+                            <input type="time" id="eventTimeInput">
+                        </div>
+                        <div class="form-group">
+                            <label>Price (optional):</label>
+                            <input type="number" id="eventPriceInput" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Address:</label>
+                        <input type="text" id="eventAddressInput" placeholder="Street address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description (optional):</label>
+                        <textarea id="eventDescriptionInput" rows="3" placeholder="Event details..."></textarea>
+                    </div>
+                    
+                    <input type="hidden" id="eventCountryInput" value="Greece">
+                    
+                    <div class="form-actions">
+                        <button type="button" class="button" onclick="verifyBandEventAddress()">Verify Address</button>
+                        <span id="band-event-address-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="button" id="submitEventBtn" disabled>Submit Request</button>
+                </form>
+            </div>
+
+            <div id="availabilityModal" class="availability-modal">
+                <div class="availability-modal-content">
+                    <div class="availability-modal-header">Manage Availability for <span id="modalDateDisplay"></span></div>
+                    <form id="modalAvailabilityForm" onsubmit="saveAvailabilityFromModal(); return false;">
+                        <div id="markUnavailableSection">
+                            <div class="modal-form-group">
+                                <label>Reason for unavailability:</label>
+                                <textarea id="modalReason" placeholder="sick,busy,e.t.c"></textarea>
+                            </div>
+                        </div>
+                        <div id="editUnavailableSection" style="display:none;">
+                            <div class="modal-form-group">
+                                <label>Reason:</label>
+                                <textarea id="modalEditReason" placeholder="Why is this date not available?"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-actions">
+                            <button type="button" class="modal-cancel-btn" onclick="closeAvailabilityModal()">Cancel</button>
+                            <button type="button" class="modal-delete-btn" id="modalMakeAvailableBtn" onclick="makeAvailable()" style="display:none;">Make Available</button>
+                            <button type="submit" class="modal-save-btn" id="modalSaveBtn">Mark as Unavailable</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="bandDecisionModal" class="availability-modal">
+                <div class="availability-modal-content">
+                    <div class="availability-modal-header">Accept Event Request</div>
+                    <form id="bandDecisionForm" onsubmit="submitBandDecision(); return false;">
+                        <div class="modal-form-group">
+                            <label>Optional Response Message:</label>
+                            <textarea id="bandDecisionText" placeholder="Enter an optional message for the user."></textarea>
+                        </div>
+                        
+                        <div class="modal-actions">
+                            <button type="button" class="modal-cancel-btn" onclick="closeBandDecisionModal()">Cancel</button>
+                            <button type="submit" class="modal-save-btn">Accept Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="editEventModal" class="availability-modal">
+                <div class="availability-modal-content">
+                    <div class="availability-modal-header">Edit Public Event</div>
+                    <form id="editEventForm" onsubmit="submitEditEvent(); return false;">
+                        <div class="modal-form-group">
+                            <label>Event Type:</label>
+                            <input type="text" id="editEventTypeInput" placeholder="Wedding, Birthday, Party...">
+                        </div>
+                        
+                        <div class="modal-form-group">
+                            <label>City:</label>
+                            <input type="text" id="editEventCityInput" placeholder="e.g. Karditsa">
+                        </div>
+                        
+                        <div class="modal-form-group">
+                            <label>Date:</label>
+                            <input type="date" id="editEventDateInput">
+                        </div>
+                        
+                        <div class="modal-form-group">
+                            <label>Time:</label>
+                            <input type="time" id="editEventTimeInput">
+                        </div>
+                        
+                        <div class="modal-form-group">
+                            <label>Address:</label>
+                            <input type="text" id="editEventAddressInput" placeholder="Street address">
+                        </div>
+                        
+                        <div class="modal-form-group">
+                            <label>Price:</label>
+                            <input type="number" id="editEventPriceInput" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        
+                        <div class="modal-form-group">
+                            <label>Description:</label>
+                            <textarea id="editEventDescriptionInput" rows="3" placeholder="Event details..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="button" onclick="verifyEditEventAddress()">Verify Address</button>
+                            <span id="edit-event-address-message"></span>
+                        </div>
+                        
+                        <input type="hidden" id="editEventCountryInput" value="Greece">
+                        <input type="hidden" id="editEventIdInput">
+                        
+                        <div class="modal-actions">
+                            <button type="button" class="modal-cancel-btn" onclick="closeEditEventModal()">Cancel</button>
+                            <button type="submit" class="modal-save-btn" id="editEventSubmitBtn" disabled>Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div id="messages-section" class="admin-section">
+                <h3>Messages</h3>
+                <p>View messages about upcoming events:</p>
+                
+                <div>
+                    <label>Select Event:</label>
+                    <select id="eventSelectDropdown" onchange="selectEventFromDropdown()">
+                        <option value="">Choose an event</option>
+                    </select>
+                    <button class="button" onclick="showMessageFormBand()" id="messageBandBtn" style="display: none;">Message User</button>
+                </div>
+                <br>
+                
+                <div id="messageForm" style="display: none;">
+                    <h4>Send Message</h4>
+                    <p>Event: <span id="selectedEventInfo"></span></p>
+                    <textarea id="messageText" rows="4" placeholder="Write your message..."></textarea>
+                    <br><br>
+                    <button class="button" onclick="sendBandMessage()">Send Message</button>
+                    <hr>
+                </div>
+                
+                <div id="messagesTable"></div>
+            </div>
+
+            <div id="reviews-section" class="admin-section">
+                <h3>Reviews & Ratings</h3>
+                <p>View reviews :</p>
+                <div id="reviewsTable"></div>
+            </div>
+
+            <div id="analytics-section" class="admin-section">
+                <h3>Analytics</h3>               
+                <div class="analytics-stats">
+                    <div class="analytics-card">
+                        <div class="analytics-label">Total Profile Visits</div>
+                        <div id="dashboardTotalVisits" class="analytics-value">-</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-label">Registered Users Visited</div>
+                        <div id="dashboardDistinctUsers" class="analytics-value">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/address-validation.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/bandDashboard.js"></script>
+</body>
+</html>

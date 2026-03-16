@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/admin.js" defer></script>
+</head>
+<body>
+    <h2>Admin Dashboard</h2>
+    
+    <div class="row">
+        <div class="column column3Width admin-main">
+            <div class="admin-header">
+                <span id="adminUsername" class="admin-username"></span>
+                <button class="button" onclick="logoutAdmin()">Logout</button>
+            </div>
+            
+            <div class="admin-nav">
+                <button class="button" onclick="showSection('users')">Manage Users</button>
+                <button class="button" onclick="showSection('reviews')">Review Approvals</button>
+                <button class="button" onclick="showSection('statistics')">Statistics</button>
+            </div>
+            
+            <div id="users-section" class="admin-section">
+                <h3>User Management</h3>
+                <p>Search and delete users from the database.</p>
+                <input type="text" id="userSearch" class="search-input" placeholder="Search users...">
+                <br><br>
+                <div id="usersTable"></div>
+            </div>
+            
+            <div id="reviews-section" class="admin-section">
+                <h3>Review Approvals</h3>
+                <p>Approve or reject pending reviews.</p>
+                <div class="filter-group">
+                    <label><input type="radio" name="reviewFilter" value="all" checked onchange="filterReviews()"> All</label>
+                    <label><input type="radio" name="reviewFilter" value="pending" onchange="filterReviews()"> Pending</label>
+                    <label><input type="radio" name="reviewFilter" value="published" onchange="filterReviews()"> Published</label>
+                </div>
+                <br><br>
+                <div id="reviewsTable"></div>
+            </div>
+            
+            <div id="statistics-section" class="admin-section active">
+                <h3>System Statistics</h3>
+                
+                <div class="row stats-row">
+                    <div class="subColumn">
+                        <h4>Total Users: <span id="totalUsers">-</span></h4>
+                        <h4>Total Bands: <span id="totalBands">-</span></h4>
+                    </div>
+                    <div class="subColumn">
+                        <h4>Public Events: <span id="totalPublicEvents">-</span></h4>
+                        <h4>Private Events: <span id="totalPrivateEvents">-</span></h4>
+                    </div>
+                </div>
+                <div class="revenue-box">
+                    <h2 class="revenue-title">Total Revenue: €<span id="totalRevenue">-</span></h2>
+                    <p class="revenue-subtitle">(15% commission from completed private events)</p>
+                </div>
+                
+                <br><br>
+                <h3>Charts</h3>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <div id="bandsPerCityChart" class="chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="eventsDistributionChart" class="chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="usersBandsChart" class="chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

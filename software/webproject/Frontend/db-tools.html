@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools- Band Finder</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/db-tools.css">
+    <script src="js/ajax.js" defer></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <div class="db-container">
+        <div class="db-header">
+            <h1>Database Tools</h1>
+        </div>
+        <div class="db-tools-grid">
+            <div class="tool-card">
+                <h3>Initialize Database</h3>
+                <button class="tool-btn btn-init" onclick="initDB()">Initialize DB</button>
+            </div>
+
+            <div class="tool-card">
+                <h3>Insert Database</h3>
+                <button class="tool-btn btn-insert" onclick="insertDB()">Insert DB</button>
+            </div>
+
+            <div class="tool-card">
+                <h3>Delete Database</h3>
+                <button class="tool-btn btn-delete" onclick="deleteDB()">Delete DB</button>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <h3>Output</h3>
+            <div id="ajaxContent"></div>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

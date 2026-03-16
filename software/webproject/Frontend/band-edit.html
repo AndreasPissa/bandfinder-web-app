@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Band Profile</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+    <script>checkSession('band');</script>
+</head>
+<body>
+    <h2>Edit Band Profile</h2>
+    
+    <div class="row">
+        <div class="column column3Width">
+            <div class="admin-header">
+                <button class="button" onclick="window.location.href='bandDashboard.html'">← Back to Dashboard</button>
+            </div>
+            
+            <h3>Your Band Profile</h3>
+
+            <form id="updateForm" onsubmit="updateBand(); return false;">
+                <p><strong>Username:</strong> <span id="b_username"></span> (cannot be changed)</p>
+                <p><strong>Email:</strong> <span id="b_email"></span> (cannot be changed)</p>
+                <br>
+                
+                <label>Band Name:</label>
+                <input type="text" name="band_name" required>
+                <br><br>
+                
+                <label>Genre:</label>
+                <input type="text" name="music_genres" placeholder="e.g. Rock, Jazz, Pop">
+                <br><br>
+                
+                <label>Description:</label>
+                <textarea name="band_description" rows="4" placeholder="Tell us about your band..."></textarea>
+                <br><br>
+                
+                <label>City:</label>
+                <input type="text" name="band_city">
+                <br><br>
+                
+                <label>City:</label>
+                <input type="text" name="city">
+                <br><br>
+                
+
+                <label>Telephone:</label>
+                <input type="text" name="telephone">
+                <br><br>
+                
+                <label>Website (optional):</label>
+                <input type="url" name="webpage" placeholder="https://yourband.com">
+                <br><br>
+                
+                <label>Number of Members:</label>
+                <input type="number" name="members_number" min="1">
+                <br><br>
+                
+                <label>New Password:</label>
+                <input type="password" name="password" placeholder="Leave empty to keep current">
+                <br><br>
+                
+                <button type="submit" class="button">Save Changes</button>
+            </form>
+
+            <div id="msg" class="message-box"></div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            fetch('/isLoggedIn')
+            .then(r=>{
+                if(r.status !== 200) throw new Error('Not logged in');
+                return r.json();
+            })
+            .then(band=>{
+                $("#b_username").text(band.username);
+                $("#b_email").text(band.email);
+                
+                for(const k in band){
+                    if($(`[name="${k}"]`).length>0){
+                        $(`[name="${k}"]`).val(band[k]);
+                    }
+                }
+            })
+            .catch(()=>{
+                window.location.href = "index.html";
+            });
+        });
+
+        function updateBand() {
+            const formData = {
+                band_name: $('[name="band_name"]').val(),
+                genre: $('[name="music_genres"]').val(),
+                description: $('[name="band_description"]').val(),
+                city: $('[name="band_city"]').val(),
+                telephone: $('[name="telephone"]').val(),
+                website: $('[name="webpage"]').val(),
+                num_members: $('[name="members_number"]').val(),
+            };
+            const password = $('[name="password"]').val();
+            if (password) {
+                formData.password = password;
+            }
+
+            fetch('/band/update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.error) {
+                    $('#msg').html(`<p class="error-message">Error: ${data.error}</p>`);
+                } else {
+                    $('#msg').html(`<p class="success-message">Profile updated successfully!</p>`);
+                    // Clear password field
+                    $('[name="password"]').val('');
+                    // Optionally redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'bandDashboard.html';
+                    }, 2000);
+                }
+            })
+            .catch(err => {
+                $('#msg').html(`<p class="error-message">Error updating profile</p>`);
+                console.error(err);
+            });
+        }
+    </script>
+</body>
+</html>

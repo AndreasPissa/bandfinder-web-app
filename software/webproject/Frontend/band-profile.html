@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Profile - Band Finder</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/guest-common.css">
+    <link rel="stylesheet" href="css/band-profile.css">
+    <link rel="stylesheet" href="css/login-modal.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+</head>
+<body>
+    <header class="guest-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" style="display: block; height: 90px; margin: -85px 0;">
+                    <img src="/image/logo.svg" alt="Band Finder" style="height: 200%; width: auto;">
+                </a>
+            </div>
+            <div class="header-search">
+                <input type="text" id="globalSearch" placeholder="Search bands, genres, cities...">
+            </div>
+            <div class="header-actions">
+                <button class="login-btn" id="authBtn" onclick="handleAuthButton()">
+                    ➜] Login
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="profile-container">
+        <div class="back-nav">
+            <button onclick="window.location.href='index.html'" class="back-btn">
+                Back to Home
+            </button>
+        </div>
+
+        <section class="profile-header">
+            <div class="cover-photo">
+                <div class="cover-gradient"></div>
+            </div>
+            <div class="profile-info-section">
+                <div class="profile-avatar" id="bandAvatar">
+                    B
+                </div>
+                <div class="profile-details">
+                    <h1 id="bandName">Loading...</h1>
+                    <div class="profile-meta">
+                        <span id="bandGenre" class="meta-badge">🎵 Genre</span>
+                        <span id="bandCity" class="meta-item">📍 City</span>
+                        <span id="bandYear" class="meta-item">📅 Year</span>
+                    </div>
+                </div>
+                <div class="profile-actions" id="contactInfo">
+                    <div class="contact-item">
+                        <span>📞 Phone:</span>
+                        <strong id="bandPhone">-</strong>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️ Email:</span>
+                        <strong id="bandEmail">-</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="content-section">
+            <div class="section-card">
+                <h2>📖 About</h2>
+                <p id="bandDescription" class="description-text">
+                    Loading band information...
+                </p>
+            </div>
+        </section>
+        <section class="content-section">
+            <div class="section-card">
+                <h2>🎤 Upcoming Public Events</h2>
+                <div id="publicEventsContainer"></div>
+            </div>
+        </section>
+        <section class="cta-section" id="bookingSection">
+            <div class="cta-card">
+                <h3>Want to book this band?</h3>
+                <p>Login to access private booking features and send event requests</p>
+                <button class="cta-btn-large" onclick="openLoginModal()">
+                    👤Login or Register
+                </button>
+            </div>
+        </section>
+    </main>
+    <footer class="guest-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Band Finder</h4>
+                <p>Connecting bands across Greece.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="https://www.youtube.com/watch?v=roPONac4fXg&list=RDroPONac4fXg&start_radio=1" target="_blank">Spotify</a>
+                <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: csd359@uoc.gr</p>
+                <p>© 2025 Band Finder HY359</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/login-modal.js"></script>
+    <script src="js/band-profile.js"></script>
+    <script>
+        fetch('/isLoggedIn')
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(user => {
+                if (user.username && !user.band_name) {
+                    const bookingSection = document.getElementById('bookingSection');
+                    if (bookingSection) bookingSection.style.display = 'none';
+                }
+            })
+            .catch(() => {});
+    </script>
+    <script src="js/auth-handler.js"></script>
+</body>
+</html>

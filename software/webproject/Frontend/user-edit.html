@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+    <script>checkSession('user');</script>
+</head>
+<body>
+    <h2>Edit Profile</h2>
+    
+    <div class="row">
+        <div class="column column3Width">
+            <div class="admin-header">
+                <button class="button" onclick="window.location.href='userDashboard.html'">← Back to Dashboard</button>
+            </div>
+            
+            <h3>Your Profile</h3>
+
+            <form id="updateForm" onsubmit="updateUser(); return false;">
+                <p><strong>Username:</strong> <span id="u_username"></span> (cannot be changed)</p>
+                <p><strong>Email:</strong> <span id="u_email"></span> (cannot be changed)</p>
+                <br>
+                <label>Firstname:</label>
+                <input type="text" name="firstname" required>
+                <br><br>
+                <label>Lastname:</label>
+                <input type="text" name="lastname" required>
+                <br><br>
+                <label>Birthdate:</label>
+                <input type="date" name="birthdate">
+                <br><br>
+                <label>Gender:</label>
+                <select name="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <br><br>
+                <label>Country:</label>
+                <input type="text" name="country" id="country">
+                <br><br>
+                <label>City:</label>
+                <input type="text" name="city" id="city">
+                <br><br>
+                <label>Address:</label>
+                <input type="text" name="address" id="address">
+                <br><br>
+                <label>Telephone:</label>
+                <input type="text" name="telephone">
+                <br><br>
+                <label>New Password:</label>
+                <input type="password" name="password">
+                <br><br>
+                <button type="submit" class="button" id="saveProfileBtn">Save Changes</button>
+            </form>
+
+            <div id="msg"></div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function(){
+            fetch('/isLoggedIn')
+            .then(r=>{
+                if(r.status !== 200) throw new Error('Not logged in');
+                return r.json();
+            })
+            .then(user=>{
+                $("#u_username").text(user.username);
+                $("#u_email").text(user.email);
+                
+                for(const k in user){
+                    if($(`[name="${k}"]`).length>0){
+                        if(k === 'birthdate' && user[k]){
+                            const date = new Date(user[k]);
+                            const formatted = date.toISOString().split('T')[0];
+                            $(`[name="${k}"]`).val(formatted);
+                        } else {
+                            $(`[name="${k}"]`).val(user[k]);
+                        }
+                    }
+                }
+            })
+            .catch(()=>{
+                window.location.href = "index.html";
+            });
+        });
+
+        function updateUser() {
+            const formData = {
+                firstname: $('[name="firstname"]').val(),
+                lastname: $('[name="lastname"]').val(),
+                birthdate: $('[name="birthdate"]').val(),
+                gender: $('[name="gender"]').val(),
+                country: $('[name="country"]').val(),
+                city: $('[name="city"]').val(),
+                address: $('[name="address"]').val(),
+                telephone: $('[name="telephone"]').val(),
+            };
+            fetch('/isLoggedIn')
+            .then(r => r.json())
+            .then(user => {
+                formData.username = user.username;
+                formData.lat = user.lat;
+                formData.lon = user.lon;
+                const password = $('[name="password"]').val();
+                if (password) {
+                    formData.password = password;
+                }
+
+                return fetch('/users/update', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+            })
+            .then(r => r.text())
+            .then(data => {
+                $('#msg').html(`<p class="success-message">${data}</p>`);
+                $('[name="password"]').val('');
+                setTimeout(() => location.reload(), 2000);
+            })
+            .catch(err => {
+                $('#msg').html(`<p class="error-message">Error: ${err.message}</p>`);
+            });
+        }
+    </script>
+</body>
+</html>

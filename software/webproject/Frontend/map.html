@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Map - Band Finder</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/guest-common.css">
+    <link rel="stylesheet" href="css/login-modal.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+</head>
+<body>
+    <header class="guest-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" style="display: block; height: 90px; margin: -85px 0;">
+                    <img src="/image/logo.svg" alt="Band Finder" style="height: 200%; width: auto;">
+                </a>
+            </div>
+            <div class="header-actions">
+                <button class="login-btn" id="authBtn" onclick="handleAuthButton()">➜ Login</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="map"></div>
+    <script src="js/login-modal.js"></script>
+    <script src="js/events-map.js"></script>
+    <script src="js/auth-handler.js"></script>
+</body>
+</html>

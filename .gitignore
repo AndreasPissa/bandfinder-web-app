@@ -1,0 +1,12 @@
+.qodo/
+.vscode/
+.idea/
+*.o
+*.out
+*.exe
+*.class
+build/
+dist/
+target/
+node_modules/
+*.log

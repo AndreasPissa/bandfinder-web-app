@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Finder - Discover Live Music</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg" sizes="any">
+    <link rel="stylesheet" href="css/guest-common.css">
+    <link rel="stylesheet" href="css/home-feed.css">
+    <link rel="stylesheet" href="css/login-modal.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+</head>
+<body>
+    <header class="guest-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" style="display: block; height: 90px; margin: -85px 0;">
+                    <img src="/image/logo.svg" alt="Band Finder" style="height: 200%; width: auto;">
+                </a>
+            </div>
+            <div class="header-search">
+                <input type="text" id="globalSearch" placeholder="Search bands, genres, cities..." onkeyup="handleGlobalSearch()">
+            </div>
+            <div class="header-actions">
+                <button class="login-btn" id="authBtn" onclick="handleAuthButton()">
+                    ➜] Login
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+
+        <aside class="filters-sidebar">
+            <div class="filter-card">
+                <h3>🔍 Filter Bands</h3>
+                
+                <div class="filter-group">
+                    <label>Music Genre:</label>
+                    <select id="filterGenre" onchange="applyFilters()">
+                        <option value="">All Genres</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Jazz">Jazz</option>
+                        <option value="Pop">Pop</option>
+                        <option value="Classical">Classical</option>
+                        <option value="Electronic">Electronic</option>
+                        <option value="Folk">Folk</option>
+                        <option value="Metal">Metal</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>City:</label>
+                    <input type="text" id="filterCity" placeholder="e.g. Puerto Rico" oninput="applyFilters()">
+                </div>
+
+                <div class="filter-group">
+                    <label>Year Formed:</label>
+                    <input type="number" id="filterYear" placeholder="e.g. 1821" oninput="applyFilters()">
+                </div>
+
+                <button class="clear-btn" onclick="clearFilters()">Clear All Filters</button>
+            </div>
+
+    
+            <div class="filter-card ai-search">
+                <h3>🌀 AI Search</h3>
+                <form onsubmit="handleNaturalLanguageSearch(event)">
+                    <textarea id="nlSearch" placeholder='Ask a question about bands' rows="3"></textarea>
+                    <button type="submit" class="ai-search-btn">Search with AI</button>
+                </form>
+                <div id="nlSearchResponse" class="response-box" style="display: none;"></div>
+            </div>
+        </aside>
+        <section class="feed-section">
+            <div class="feed-header">
+                <h2>Discover Bands</h2>
+                <p id="resultsCount">Loading bands...</p>
+            </div>
+            <div id="bandsFeed" class="bands-feed"></div>
+        </section>
+        <aside class="quick-links-sidebar">
+            <div class="filter-card">
+                <h3>🗺️ Events Map</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 12px;">View all public events on map</p>
+                <a href="map.html" class="quick-link" style="display: block; text-align: center; padding: 12px; background: #E843C4; color: white; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">🗺️ Open Map</a>
+            </div>
+            <div class="filter-card music-qa">
+                <h3>Q&A Music</h3>
+                <form onsubmit="handleMusicQuestion(event)">
+                    <textarea id="musicQuestion" placeholder="Ask anything about music..." rows="3"></textarea>
+                    <button type="submit" class="qa-btn">Ask Question</button>
+                </form>
+                <div id="musicQuestionResponse" class="response-box" style="display: none;"></div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="guest-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Band Finder</h4>
+                <p>Connecting bands across Greece.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="https://www.youtube.com/watch?v=roPONac4fXg&list=RDroPONac4fXg&start_radio=1" target="_blank">Spotify</a>
+                <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: csd359@uoc.gr</p>
+                <p>© 2025 Band Finder HY359</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/login-modal.js"></script>
+    <script src="js/guest-home.js"></script>
+    <script src="js/auth-handler.js"></script>
+</body>
+</html>

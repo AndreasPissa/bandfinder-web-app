@@ -1,0 +1,58 @@
+<div id="loginModalOverlay" class="modal-overlay">
+    <div class="login-modal">
+        <div class="modal-header">
+            <h2>Login to Band Finder</h2>
+            <button type="button" class="close-btn" onclick="closeLoginModal()">&times;</button>
+        </div>
+
+        <form id="loginModalForm" class="login-form" onsubmit="submitLogin(event); return false;">
+            <div>
+                <label class="section-label">Login Type</label>
+                <div class="type-selector">
+                    <div class="type-option">
+                        <input type="radio" id="userType" name="loginType" value="user" checked>
+                        <label for="userType">👤 User</label>
+                    </div>
+                    <div class="type-option">
+                        <input type="radio" id="bandType" name="loginType" value="band">
+                        <label for="bandType">🎵 Band</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="modalUsername">Username</label>
+                <input 
+                    type="text" 
+                    id="modalUsername" 
+                    name="username" 
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="modalPassword">Password</label>
+                <input 
+                    type="password" 
+                    id="modalPassword" 
+                    name="password" 
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <div id="loginError" class="error-message"></div>
+
+            <button type="submit" class="login-button">Login</button>
+        </form>
+
+        <div class="modal-footer">
+            <p>Don't have an account?</p>
+            <div class="register-links">
+                <a href="user-reg.html" class="register-link">Register as User</a>
+                <a href="band-reg.html" class="register-link">Register as Band</a>
+            </div>
+        </div>
+    </div>
+</div>

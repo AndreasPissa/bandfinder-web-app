@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/registration.css">
+    <script src="js/session-check.js"></script>
+    <script>preventLoggedInAccess();</script>
+</head>
+<body>
+    <section class="choice">
+        <button type="button" onclick="window.location.href='index.html'">Back</button>
+        <div class="choice_container"><h2>Admin Login</h2></div>
+        
+        <form class="col" id="adminLoginForm" onsubmit="adminLogin(event)">
+            <div class="row">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="row">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="row-button">
+                <button type="submit">Login</button>
+                <span id="error-message" class="error-text"></span>
+            </div>
+        </form>
+    </section>
+    
+    <script src="js/admin.js"></script>
+</body>
+</html>

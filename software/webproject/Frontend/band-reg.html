@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Register Band</title>
+        <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+        <link rel="stylesheet" href="css/registration.css">
+        <script src="js/session-check.js"></script>
+        <script>preventLoggedInAccess();</script>
+    </head>
+    <section class="choice">
+        <button type="button" onclick="history.back()">Back</button>
+        <div class="choice_container"><h2>Band</h2></div>
+
+        <form class="col">
+            <div class="row">
+                <label for="band_username">Band Username</label>
+                <input type="text" id="band_username" name="username" required minlength="6" 
+                pattern="^[A-Za-z][A-Za-z0-9_.-]{5,}$">
+            </div>
+            <div class="row">
+                <label for="band_email">Email</label>
+                <input type="email" id="band_email" name="email" required
+                pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$">
+            </div>
+            <div class="row">
+                <label for="band_password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="band_password" name="password" 
+                    required minlength="8" maxlength="14"
+                    pattern="(?=.*\d)(?=.*[A-Z])(?=.[^/w/s]).{8,}">
+                    <button type="button" class="toggle-password" data-target="band_password">Show</button>
+                    <button type="button" class="check-strength" data-target="band_password">Check</button>
+                    <span class="strength-message" id="strength-message"></span>
+                </div>
+            </div>
+            <div class="row">
+                <label for="band_second_password">Password validator</label>
+                <div class="password-container">
+                    <input type="password" id="band_second_password" name="second_password" 
+                    required minlength="8" maxlength="14"
+                    pattern="(?=.*\d)(?=.*[A-Z])(?=.[^/w/s]).{8,}">
+                    <button type="button" class="toggle-password" data-target="band_second_password">Show</button>
+                    <span class="error-message" id="password-error"></span>
+                </div>
+            </div>
+            <div class="row">
+                <label for="band_name">Band Name</label>
+                <input type="text" id="band_name" name="band_name" 
+                required minlength="3" maxlength="30"
+                pattern="^[^\d]{3,30}$">
+            </div>
+            <div class="row">
+                <label for="music_genres">Music Genres</label>
+                <input type="text" id="music_genres" name="music_genres" 
+                required minlength="3" maxlength="200"
+                pattern="^[^\d]{3,200}$">
+            </div>
+            <div class="row">
+                <label for="band_description">Band Description</label>
+                <input type="text" id="band_description" name="band_description" 
+                required minlength="3" maxlength="1000"
+                pattern="^[^\d]{3,1000}$">
+            </div>
+            <div class="row">
+                <label for="members_number">Number of Members</label>
+                <input type="number" id="members_number" name="members_number"
+                required min="1" max="10">
+            </div>
+            <div class="row">
+                <label for="foundedYear">Founded Year</label>
+                <input type="number" id="foundedYear" name="foundedYear"
+                required min="1960" max="2025">
+            </div>
+            <div class="row">
+                <label for="band_city"> Band City</label>
+                <input type="text" id="band_city" name="band_city" 
+                required minlength="3" maxlength="30"
+                pattern="^[^\d]{3,30}$">
+            </div>
+            <div class="row">
+                <label for="band_phone">Phone Number</label>
+                <input type="tel" id="band_phone" name="telephone" required
+                pattern="^\d{10,14}$">
+            </div>
+            <div class="row">
+                <label for="webpage">Webpage</label>
+                <input type="url" id="webpage" name="webpage" required
+                pattern="https?://.+">
+            </div>
+            <div class="row">
+                <label for="photo">Photo</label>
+                <input type="url" id="photo" name="photo" required
+                pattern="https?://.+">
+            </div>
+            <div class="row row-button">
+                <button type="submit">Submit</button>
+            </div>  
+        </form>
+        
+        <div id="json-output" class="json-output"></div>
+    </section>
+    
+    <script src="js/password-validation.js"></script>
+    <script src="js/form-submission.js"></script>
+    <script>
+        document.getElementById("band_username").addEventListener("input", async function() {
+            let username = this.value;
+            const res=await fetch(`/check/username?username=${username}`);
+            if(res.status==403){
+                this.style.borderColor = "red";
+                this.style.borderWidth = "2px";
+            } else {
+                this.style.borderColor = "green";
+                this.style.borderWidth = "2px";
+            }
+        }); 
+    </script>
+    <script>
+        document.getElementById("band_email").addEventListener("input", async function() {
+            let email = this.value;
+            const res=await fetch(`/check/email?email=${email}`);
+            if(res.status==403){
+                this.style.borderColor = "red";
+                this.style.borderWidth = "2px";
+            } else {
+                this.style.borderColor = "green";
+                this.style.borderWidth = "2px";
+            }
+        }); 
+    </script>
+    <script>
+        document.getElementById("band_phone").addEventListener("input", async function() {
+            let phone = this.value;
+            const res=await fetch(`/check/phone?phone=${phone}`);
+            if(res.status==403){
+                this.style.borderColor = "red";
+                this.style.borderWidth = "2px";
+            } else {
+                this.style.borderColor = "green";
+                this.style.borderWidth = "2px";
+            }
+        }); 
+    </script>
+</html>

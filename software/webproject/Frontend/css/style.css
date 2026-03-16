@@ -1,0 +1,217 @@
+/*global and typography*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background-color: #cad4fd;
+  color: #222;
+  padding: 20px;
+}
+/*Container for the two registration blocks*/
+section.choice {
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/*Header for each column */
+.choice_container {
+  background: #2b0fcb;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/*card styles*/
+form.col {
+  background: rgb(255, 255, 255);
+  border: 1px solid #dfe3eb;
+  border-radius: 8px;
+  padding: 15px 20px;
+  display: table; 
+  width: 100%;
+}
+
+.row {
+  display: table-row;
+}
+.row label,
+.row input,
+.row select {
+  display: table-cell;
+  padding: 10px;
+  border-bottom: 1px solid #eef1f6;
+  vertical-align: left;
+}
+
+.row label {
+  width: 180px;
+  font-weight: bold;
+  text-align: left;
+  padding-right: 10px;
+}
+
+/*Input and select control styles*/
+.row input,
+.row select:focus {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 30px;
+}
+
+/*Submit button styles*/
+.row-button {
+  text-align: center;
+  display: block;
+  padding-top: 15px;
+}
+.row-button button {
+  background-color: #2b0fcb;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.row-button button:hover {
+  background-color: #06095d;
+}
+/*Show a red asterisk for rows that contain a required*/
+.row:has([required]) > label::after {
+  content: " *";
+  color: #d32f2f;
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+/*Add asterisk for gender*/
+.row-gender > label::after {
+  content: " *";
+  color: #d32f2f;
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+/*Responsive for another size*/
+@media (max-width: 600px) {
+  .row {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .row label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+  }
+  .row input,
+  .row select {
+    width: 100%;
+  }
+}
+/* Role card styles */
+.role-card{
+  color:#111;
+  border-radius:14px;
+  padding:10px;
+  text-align:center;
+}
+.role-btn{
+  padding:10px 16px; border-radius:10px;
+  background:#2a17d6; color:#fff; font-weight:600;
+}
+
+/* Password container */
+.password-container {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.password-container input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.toggle-password,
+.check-strength {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  color: #333;
+  white-space: nowrap;
+  margin-top: 5px;
+}
+
+.toggle-password:hover,
+.check-strength:hover {
+  background: #e0e0e0;
+}
+
+.error-message.error {
+  color: #d32f2f;
+}
+.error-message,
+.strength-message {
+  display: none;
+  font-size: 13px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.strength-message.weak {
+  color: #d32f2f;
+}
+
+.strength-message.medium {
+  color: #f57c00;
+}
+
+.strength-message.strong {
+  color: #388e3c;
+}
+
+/* Address Verification */
+.address-message {
+  font-size: 13px;
+  padding: 5px 0;
+  display: inline-block;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* JSON Output */
+.json-output {
+  display: none;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.json-output h3 {
+  color: #2b0fcb;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.json-output pre {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}

@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+.guest-header {
+    background: #8B3FBF;
+    color: white;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #6A1FB0;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.header-search {
+    flex: 1;
+    max-width: 600px;
+}
+
+.header-search input {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.login-btn {
+    background: #E843C4;
+    color: white;
+    border: 2px solid #E843C4;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.login-btn:hover {
+    background: #D535B3;
+    border-color: #D535B3;
+}
+.guest-footer {
+    background: #2B2B2B;
+    color: #fff;
+    padding: 40px 20px 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.footer-section h4 {
+    color: #E843C4;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.footer-section p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-section a {
+    display: block;
+    color: #aaa;
+    text-decoration: none;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: #cad4fd;
+}
+
+/*Responsive*/
+@media (max-width: 1024px) {
+    .header-container {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .header-search {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .guest-footer {
+        padding: 30px 15px 15px;
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .guest-header {
+        padding: 10px 0;
+    }
+    
+    .header-container {
+        padding: 0 10px;
+    }
+    
+    .logo h1 {
+        font-size: 20px;
+    }
+    
+    .login-btn {
+        width: 100%;
+        padding: 12px 20px;
+    }
+    
+    .header-search input {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+    
+    .guest-footer {
+        padding: 20px 10px 10px;
+    }
+    
+    .footer-section h4 {
+        font-size: 14px;
+    }
+}

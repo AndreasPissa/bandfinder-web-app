@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/image/logo2.svg">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link href='https://fonts.googleapis.com/css?family=Lato' rel='stylesheet' type='text/css'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/session-check.js"></script>
+    <script>checkSession('user');</script>
+</head>
+<body>
+    <h2>User Dashboard</h2>
+    
+    <div class="row">
+        <div class="column column3Width">
+            <div class="admin-header">
+                <span class="admin-username" id="userInfo"></span>
+                <button class="button" onclick="window.location.href='index.html'">Home</button>
+                <button class="button" onclick="window.location.href='user-edit.html'">Edit Profile</button>
+                <button class="button reject" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="admin-nav">
+                <button class="button" onclick="showSection('events')">Public Events</button>
+                <button class="button" onclick="showSection('private')">My Private Events</button>
+                <button class="button" onclick="showSection('request')">Request Private Event</button>
+                <button class="button" onclick="showSection('messages')">Messages</button>
+                <button class="button" onclick="showSection('reviews')">Write Review</button>
+            </div>
+            <div id="events-section" class="admin-section active">
+                <h3>Public Events </h3>
+                <div id="eventsTable"></div>
+            </div>
+            <div id="private-section" class="admin-section">
+                <h3>My Private Events</h3>
+                <div class="filter-group">
+                    <label><input type="radio" name="privateFilter" value="all" checked onchange="filterPrivate()"> All</label>
+                    <label><input type="radio" name="privateFilter" value="requested" onchange="filterPrivate()"> Requested</label>
+                    <label><input type="radio" name="privateFilter" value="to be done" onchange="filterPrivate()"> To Be Done</label>
+                    <label><input type="radio" name="privateFilter" value="done" onchange="filterPrivate()"> Done</label>
+                    <label><input type="radio" name="privateFilter" value="rejected" onchange="filterPrivate()"> Rejected</label>
+                </div>
+                <div id="privateTable"></div>
+            </div>
+            <div id="request-section" class="admin-section">
+                <h3>Request a Private Event</h3>
+                <p>Select a band and check their availability:</p>
+                
+                <label>Band:</label>
+                <select id="bandSelect" onchange="loadBandAvailability()">
+                    <option value="">Select Band</option>
+                </select>
+                <br><br>
+                
+                <div id="bandAvailability">
+                    <h4>Band Availability</h4>
+                    <div id="availabilityTable"></div>
+                    <br>
+                    
+                    <h4>Request New Event</h4>
+                    <form id="requestForm" onsubmit="submitRequest(); return false;">
+                        <input type="datetime-local" id="reqDateTime" required>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Event Type:</label>
+                                <input type="text" id="reqEventType" required placeholder="Wedding, Birthday, Party...">
+                            </div>
+                            <div class="form-group">
+                                <label>City:</label>
+                                <input type="text" id="reqCity" required placeholder="e.g. Heraklion">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Address:</label>
+                            <input type="text" id="reqAddress" required placeholder="Street address">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea id="reqDescription" rows="3" required placeholder="Describe your event..."></textarea>
+                        </div>
+                        
+                        <input type="hidden" id="reqCountry" value="Greece">
+                        
+                        <div class="form-actions">
+                            <button type="button" class="button" onclick="verifyEventAddress()">Verify Address</button>
+                            <span id="address-verification-msg"></span>
+                        </div>
+                        
+                        <button type="submit" class="button" id="submitEventBtn" disabled>Submit Request</button>
+                    </form>
+                </div>
+            </div>
+            <div id="messages-section" class="admin-section">
+                <h3>Messages</h3>
+                <p>View messages about upcoming events:</p>
+                
+                <div>
+                    <label>Select Event:</label>
+                    <select id="eventSelectDropdown" onchange="selectEventFromDropdown()">
+                        <option value="">Choose an event</option>
+                    </select>
+                    <button class="button" onclick="showMessageFormUser()" id="messageUserBtn" style="display: none;">Message Band</button>
+                </div>
+                <br>
+                
+                <div id="messageForm" style="display: none;">
+                    <h4>Send Message</h4>
+                    <p>Event: <span id="selectedEventInfo"></span></p>
+                    <textarea id="messageText" rows="4" placeholder="Write your message..."></textarea>
+                    <br><br>
+                    <button class="button" onclick="sendMessage()">Send Message</button>
+                    <hr>
+                </div>
+                
+                <h4>All Messages</h4>
+                <div id="messagesTable"></div>
+                <br>
+            </div>
+
+            <div id="reviews-section" class="admin-section">
+                <h3>Write a Review</h3>
+                <p>Leave a review for any band:</p>
+                
+                <label>Band:</label>
+                <select id="reviewBandSelect">
+                    <option value="">Select Band</option>
+                </select>
+                <br><br>
+                
+                <label>Rating:</label>
+                <select id="reviewRating">
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                </select>
+                <br><br>
+                
+                <label>Your Review:</label>
+                <textarea id="reviewText" rows="4" placeholder="Write your review..."></textarea>
+                <br><br>
+                
+                <button class="button" onclick="submitReview()">Submit Review</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/address-validation.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/userDashboard.js"></script>
+</body>
+</html>
